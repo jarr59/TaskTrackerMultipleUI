@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TaskTracker.Domain/TaskTracker.Domain.csproj" Id="ab562872-debc-4334-889f-58d6f98a2de9" />
+  <Project Path="TaskTracker.Infrastructure/TaskTracker.Infrastructure.csproj" Id="eedcdb1f-f14d-49be-964f-c67dc2251e3b" />
+</Solution>
