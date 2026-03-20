@@ -1,0 +1,50 @@
+﻿@model IndexViewModel
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-end mb-3">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#taskDetailModal">
+            Nueva tarea
+        </button>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12 col-md-4">
+            <div class="border rounded-3 p-3 h-100 bg-light">
+                <h5 class="text-center mb-3">Todo</h5>
+                @foreach (var item in Model.TaskDetails)
+                {
+                    @await Html.PartialAsync("PartialViews/CardTask.cshtml", item)
+                }
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="border rounded-3 p-3 h-100 bg-light">
+                <h5 class="text-center mb-3">InProgress</h5>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="border rounded-3 p-3 h-100 bg-light">
+                <h5 class="text-center mb-3">Done</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="taskDetailModal" tabindex="-1" aria-labelledby="taskDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="taskDetailModalLabel">Nueva tarea</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                @await Html.PartialAsync("PartialViews/TaskDetailForm.cshtml", new TaskDetailModel())
+            </div>
+        </div>
+    </div>
+</div>

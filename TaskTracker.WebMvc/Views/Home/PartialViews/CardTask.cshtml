@@ -1,0 +1,14 @@
+﻿@model TaskDetailModel
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+            <h6 class="card-title mb-0">Tarea - @Model.Id</h6>
+            <span class="badge text-bg-secondary">@Model.Status</span>
+        </div>
+        <p class="card-text mb-2">@Model.Description</p>
+        <small class="text-muted">Creada: @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</small>
+        <small class="text-muted">Ultima modificacion: @Model.UpdatedAt?.ToString("dd/MM/yyyy HH:mm")</small>
+    </div>
+</div>
+

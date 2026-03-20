@@ -1,0 +1,50 @@
+﻿@using TaskTracker.Domain.Enums
+@model TaskTracker.WebMvc.Models.TaskDetailModel
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title mb-3">@(Model.IsDetail ? "Detalle de tarea" : "Crear tarea")</h5>
+
+        <form asp-controller="Home" asp-action="CreateTask" method="post" class="row g-3">
+            @if (Model.IsDetail)
+            {       
+                <div class="col-12">
+                    <label class="form-label">Id</label>
+                    <input class="form-control" value="@Model.Id" readonly />
+                </div>
+            }
+
+            <div class="col-12">
+                <label for="Description" class="form-label">Descripción</label>
+                <input asp-for="@Model.Description" id="Description" name="Description" class="form-control" required>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label for="Status" class="form-label">Estado</label>
+                <select asp-for="@Model.Status" id="Status" name="Status" class="form-select" required>
+                    @foreach (var item in Enum.GetValues<Status>())
+                    {
+                        <option value="@item">@item</option>
+                    }
+                </select>
+            </div>
+
+            @if (Model.IsDetail)
+            {
+                <div class="col-12 col-md-6">
+                    <label class="form-label">Creada</label>
+                    <input class="form-control" value="@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")" readonly />
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Última modificación</label>
+                    <input class="form-control" value="@(Model.UpdatedAt?.ToString("dd/MM/yyyy HH:mm") ?? "-")" readonly />
+                </div>
+            }
+
+            <div class="col-12 d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary">Crear tarea</button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -7,24 +7,19 @@ namespace TaskTracker.Domain.Entities
     public class TaskEntity : IEntity
     {
         protected TaskEntity() { }
-        public TaskEntity(int id,
-                          string description,
-                          Status status,
-                          DateTime createdAt,
-                          DateTime updatedAt)
+        public TaskEntity(string description,
+                          Status status)
         {
-            Id = id;
             Description = description;
             Status = status;
-            CreatedAt = createdAt;
-            UpdatedAt = updatedAt;
+            CreatedAt = DateTimeOffset.Now;
         }
 
         public int Id { get; set; }
         public string Description { get; set; }
         public Status Status { get; set; }
-        public DateTime CreatedAt { get; set; }
-        public DateTime UpdatedAt { get; set; }
+        public DateTimeOffset CreatedAt { get; set; }
+        public DateTimeOffset? UpdatedAt { get; set; }
 
         public void IsValid()
         {
